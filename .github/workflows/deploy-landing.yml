@@ -20,6 +20,12 @@ jobs:
     name: Deploy landing to Cloudflare Pages
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    # Os secrets da Cloudflare ficam no ambiente "production", o mesmo do deploy do app.
+    environment:
+      name: production
+    permissions:
+      contents: read
+      deployments: write
     env:
       PROJECT: verigrid-site
     steps:
